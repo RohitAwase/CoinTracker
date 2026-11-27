@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #191919;
+  --text: #e6e6e6;
+  --muted: #b8b8b8;
+  --border: #858585;
+  --positive: #42c83b;
+  --negative: #f04438;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+
+.container {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 30px 28px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input, button {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+input {
+  padding: 0 14px;
+  min-width: 0;
+}
+
+input::placeholder {
+  color: #ddd;
+}
+
+button {
+  padding: 0 14px;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+button:hover, button:focus-visible {
+  background: #333;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 2px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 760px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+
+td {
+  padding: 22px 8px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+td:first-child {
+  padding-left: 2px;
+}
+
+.coin-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 150px;
+}
+
+.coin-image {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.symbol {
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.price, .volume, .market-cap {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.change {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+.market-cap {
+  min-width: 190px;
+}
+
+.status {
+  min-height: 22px;
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.fetch-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 20px 14px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar input {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar button {
+    padding-inline: 8px;
+  }
+
+  .fetch-controls {
+    flex-direction: column;
+  }
+}
